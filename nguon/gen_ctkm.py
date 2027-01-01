@@ -2,7 +2,7 @@
 #   python3 nguon/gen_ctkm.py ../ctkmbtmh DS_giam_gia.xlsx
 import sys,re,json,shutil,collections,openpyxl
 K=sys.argv[1]+'/nguon/src/';s=open(K+'data.js',encoding='utf-8').read()
-open('ctkm.js','w',encoding='utf-8').write(s[:s.index('// Đợt pre-order')]);shutil.copy(K+'calc.js','calc.js')
+open('ctkm.js','w',encoding='utf-8').write(s[:s.index('// Đợt pre-order')]+s[s.index('const LOI='):s.index('const FAQ=')]);shutil.copy(K+'calc.js','calc.js');shutil.copy(K+'hinh.js','hinh.js')
 d=collections.defaultdict(list);seen=set()
 for a,b in list(openpyxl.load_workbook(sys.argv[2],data_only=True).active.iter_rows(max_col=2,values_only=True))[1:]:
     if not a:continue

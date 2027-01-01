@@ -108,3 +108,14 @@ const P=[
  vcNote:'Mã voucher: khách mở Zalo đọc <b>mã riêng</b> (dạng BTMH…). Mã gắn với SĐT, sai SĐT sẽ bị từ chối.',
  vd:[['Khách VIP pre-order','150.000đ'],['Khách VIP mua trực tiếp mẫu Tết có sẵn','150.000đ']],
  op:{ct:'Tet_VIP_2027',ten:'Tet_VIP_2027 – Voucher khách VIP T1-T2/2027',rieng:'mã riêng của khách'},chetac:1}];
+const LOI=[
+['KHACH27','Vui lòng nhập mã KHACH27','Để trống ô mã khi chọn KHACH27.','Nhập KHACH27. Khách VIP thì chọn Tet_VIP_2027 và nhập mã riêng.'],
+['KHACH27','Mã voucher không đúng hoặc không phải của số điện thoại này. Khách không có mã riêng thì nhập KHACH27','Gõ sai mã, hoặc mã VIP không phải của SĐT trên đơn.','Kiểm tra lại mã và SĐT trên đơn. Khách không có mã riêng thì nhập KHACH27.'],
+['KHACH27','Khách đã dùng ưu đãi này cho 1 bill trong hôm nay','Khách đã có 1 bill được giảm CT1 đến CT4 trong ngày.','Bill này không giảm. Nếu bill trước đã bỏ hoặc làm lại thì huỷ voucher ở bill cũ trước để trả lượt.'],
+['KHACH27','Khách Quen, Thân cần từ 0,1 chỉ vàng tích luỹ hoặc KGBG','Đơn của khách Quen, Thân không có vàng tích luỹ hay KGBG (nhẫn tròn trơn 24K, SJC không tính), hoặc dòng hàng thiếu khối lượng (chỉ).','Kiểm tra mã hàng và cột Khối lượng (chỉ). Hàng khác không có ưu đãi này cho khách Quen, Thân.'],
+['PRE50','Vui lòng nhập mã voucher của khách','Để trống mã khi chọn Nhanhang_Tet.','Hỏi khách mã PRE50… trong tin nhắn.'],
+['PRE50','Mã voucher không đúng, không phải của số điện thoại này hoặc đã bị thu hồi','Sai mã PRE50…, SĐT trên đơn khác SĐT nhận mã, hoặc mã đã bị thu hồi.','Kiểm tra mã và SĐT. Vẫn lỗi thì chụp màn hình gửi nhóm hỗ trợ.'],
+['PRE50','Voucher nhận hàng cần có món mua thêm từ 1.500.000đ','Tổng các món mua thêm dưới 1.500.000đ.','Thêm món để tổng từ 1.500.000đ, hoặc để khách giữ mã dùng lần sau. Mã chưa bị dùng.'],
+['PRE50','Khách đã dùng ưu đãi này rồi','Mã PRE50… đã dùng (mã dùng 1 lần), hoặc đang áp ở đơn khác.','Đơn cũ bỏ hoặc làm lại thì huỷ voucher ở đơn cũ, rồi áp lại.'],
+['Mọi mã','Đơn đã áp chương trình khuyến mãi …, mỗi đơn chỉ được giảm giá bởi một CTKM nên không áp thêm mã này','Đơn đã có một chương trình khác.','Chọn 1 mức cao hơn. Muốn đổi thì huỷ voucher đang áp trước.']];
+const HUY=['Trên Odoo máy tính, mở tab <b>Voucher hệ thống ngoài</b>, bấm <b>Hủy voucher</b>','Odoo hỏi có hoàn voucher và gỡ tiền giảm khỏi phiếu không: bấm <b>Ok</b>','Dòng voucher chuyển sang <b>Đã hoàn</b>, tiền giảm được gỡ, lượt của khách được trả lại','Sửa đơn xong thì áp mã lại từ đầu'];

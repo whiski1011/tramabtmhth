@@ -1,12 +1,17 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8"><title>BTMH Tra mã</title>
-<meta name="claude:search" content="Trang tra mã sản phẩm đang giảm giá của Bảo Tín Mạnh Hải: gõ hoặc quét mã vạch, mã hàng, tên hàng để xem giá bán, số lượng tồn, tuổi vàng, trọng lượng và mã giảm giá áp dụng theo nhóm khách. Giao diện đỏ, kem, vàng champagne.">
+<meta name="claude:search" content="Trang tra mã sản phẩm đang giảm giá của Bảo Tín Mạnh Hải: gõ hoặc quét mã vạch, mã hàng, tên hàng để xem giá bán, số lượng tồn, tuổi vàng, trọng lượng và mã giảm giá áp dụng theo nhóm khách. Có tab điều kiện chương trình và tab hướng dẫn nhập mã trên Odoo, app HRM POS. Giao diện đỏ, kem, vàng champagne.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#4a0008"><meta name="format-detection" content="telephone=no">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Tra mã">
 <link rel="stylesheet" href="style.css"></head><body>
-<header id="top"><div class="w"><div class="brand">Bảo Tín Mạnh Hải<small>Tra mã sản phẩm</small></div></div></header>
+<header id="top"><div class="w"><div class="brand">Bảo Tín Mạnh Hải<small>Tra mã sản phẩm</small></div>
+<nav id="nav" aria-label="Điều hướng chính"><a href="#tra-ma"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V4h4M17 4h4v4M21 16v4h-4M7 20H3v-4M8 8v8M12 8v8M16 8v8"/></svg>Tra mã</a><a href="#dieu-kien"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM8 8l1.5 1.5L12 7M14 8.500h2M8 14l1.500 1.500L12 13M14 14.500h2"/></svg>Điều kiện</a><a href="#huong-dan"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v12H3zM8 20h8M12 16v4"/></svg>HRM, Odoo</a></nav></div></header>
 <main>
+<div id="t-tra-ma">
 <section class="tt"><div class="w"><h1>Tra mã giảm giá</h1><div class="tmo"><div class="find"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="tq" type="search" placeholder="Mã hoặc tên hàng" aria-label="Tìm mã vạch, mã hàng hoặc tên hàng" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button id="tx" aria-label="Xoá ô tìm" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><button class="cta" id="tquet"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V4h4M17 4h4v4M21 16v4h-4M7 20H3v-4M7 8v8M10.5 8v8M14 8v8M17 8v8"/></svg>Quét mã</button></div><p id="tn"></p></div></section>
 <div class="w pg"><div class="bar" role="group" aria-label="Loại hàng"></div><div id="tkq" aria-live="polite"></div></div>
+</div>
+<div id="t-dieu-kien" hidden><section class="tt"><div class="w"><h1>Điều kiện</h1></div></section><div class="w pg bai" id="dk"></div></div>
+<div id="t-huong-dan" hidden><section class="tt"><div class="w"><h1>Hướng dẫn HRM và Odoo</h1></div></section><div class="w pg bai" id="hd"></div></div>
 </main><div id="ts" role="status"></div>
-<script src="ton.js"></script><script src="ctkm.js"></script><script src="calc.js"></script><script src="giam.js"></script><script src="app.js"></script></body></html>
+<script src="ton.js"></script><script src="ctkm.js"></script><script src="calc.js"></script><script src="giam.js"></script><script src="hinh.js"></script><script src="app.js"></script></body></html>
