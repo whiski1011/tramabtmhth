@@ -108,28 +108,3 @@ const P=[
  vcNote:'Mã voucher: khách mở Zalo đọc <b>mã riêng</b> (dạng BTMH…). Mã gắn với SĐT, sai SĐT sẽ bị từ chối.',
  vd:[['Khách VIP pre-order','150.000đ'],['Khách VIP mua trực tiếp mẫu Tết có sẵn','150.000đ']],
  op:{ct:'Tet_VIP_2027',ten:'Tet_VIP_2027 – Voucher khách VIP T1-T2/2027',rieng:'mã riêng của khách'},chetac:1}];
-// Đợt pre-order
-const BST=[
-{id:'vs',n:'Ngũ Phúc Vô Sự',open:'2026-12-31',close:'2027-01-18',at:'Cửa hàng và website',hen:'Từ 10/01. Trang sức từ 24/01',ve:'10/01, 17/01, 24/01, 31/01',q:'Khi đợt đã quá 200 sản phẩm: hẹn khách 17/01'},
-{id:'dd',n:'Dương Dương Cát Lộc',open:'2027-01-08',close:'2027-01-18',at:'Cửa hàng và website',hen:'Từ 15/01. Trang sức từ 23/01',ve:'về dần 12–22/01',q:'Khi đợt đã quá 200 sản phẩm: hẹn khách 22/01'},
-{id:'tp',n:'Tứ Phương Tụ Lộc',open:'2027-01-08',close:'2027-01-18',at:'Cửa hàng và website',hen:'Miếng 0,1 chỉ từ 18/01. Charm từ 23/01',ve:'18/01 và 23/01, bán tại cửa hàng từ 25/01',q:'Đợt Tết 06–10/02: chỉ website, nhận hàng từ 15/02'}];
-// [bst, tên, quy cách, [[nhãn,mã]], hẹn nhận, hàng dự kiến về, ghi chú]
-const SP=[
-['vs','Vô Sự Bài','Miếng vàng 24K, 1 chỉ',[['','QTMVV49KD0-612005-001']],'2027-01-10','2027-01-10','Có thể muộn tới 17/01'],
-['vs','Vô Sự Khánh','Móc treo xe, 0,1 chỉ',[['','QTMVV49KD0-611011-001']],'2027-01-10','2027-01-05',''],
-['vs','Charm Vô Sự và Mặt dây Vô Sự','Vàng 10K. Charm 0,4 chỉ, mặt dây 0,7 chỉ',[['Charm','BTCHV10KD0-612001'],['Mặt dây','BTMAV10KD0-612001-001']],'2027-01-24','2027-01-24','',1],
-['vs','Mini charm Vô Sự','Vàng 10K, 0,4 chỉ, 5 mẫu',[['Khang Ninh','BTCHV10KD0-612002'],['Bảo Bối','BTCHV10KD0-612003'],['Duyên Viên','BTCHV10KD0-612004'],['Hưng Nghiệp','BTCHV10KD0-612005'],['Gia An','BTCHV10KD0-612006-001']],'2027-01-24','2027-01-24','',1],
-['dd','Kim Môn Đón Lộc','Đồng vàng 1 chỉ, Thần Tài',[['','QTDVV49KD0-611002-001']],'2027-01-15','2027-01-10','Có thể muộn tới 22/01'],
-['dd','Kim Dương Bảo Lộc','Đồng vàng 1 chỉ, Dê',[['','QTDVV49KD0-611001-001']],'2027-01-15','2027-01-10','Có thể muộn tới 22/01'],
-['dd','Kim Tài Phát Lộc','Thẻ vàng 0,3 chỉ, Thần Tài',[['','QTMVV49KD0-611004-001']],'2027-01-15','2027-01-21',''],
-['dd','Kiến Lộc Trường Tồn','Thẻ vàng 0,3 chỉ, ba con dê',[['','QTMVV49KD0-611003-001']],'2027-01-15','2027-01-21',''],
-['dd','Vạn Lộc Khai Hoa','Thẻ vàng 0,3 chỉ, túi tiền',[['','QTMVV49KD0-611005-001']],'2027-01-15','2027-01-21',''],
-['dd','Lì xì Thần Tài Chiêu Lộc','0,1 chỉ',[['','QTMVV49KD0-611007-001']],'2027-01-15','2027-01-12',''],
-['dd','Lì xì Kim Dương Khai Lộc','0,1 chỉ',[['','QTMVV49KD0-611006-001']],'2027-01-15','2027-01-12',''],
-['dd','Lì xì Tiểu Dương Khai Xuân','0,05 chỉ',[['','QTMVV49KD0-611008-001']],'2027-01-15','2027-01-17',''],
-['dd','Thần Tài Khai Vận','Móc túi 0,01 gram',[['','QTMVV49KD0-611010-001']],'2027-01-15','2027-01-16','Giá cố định, không mua lại'],
-['dd','Hồng Dương Phú Quý','Móc túi 0,01 gram',[['','QTMVV49KD0-611009-001']],'2027-01-15','2027-01-16','Giá cố định, không mua lại'],
-['dd','Dương Dương Đại Cát','Dán điện thoại 0,05 chỉ',[['','QTMVV49KD0-611002-001']],'2027-01-15','2027-01-17',''],
-['dd','Charm 24K Dê, Thần Tài','Khoảng 0,3 chỉ',[['Dê Xỏ','24CHV49KD0-612007'],['Dê Treo','24CHV49KD0-612010'],['Thần Tài','24CHV49KD0-612008']],'2027-01-23','2027-01-23','',1],
-['tp','Tứ Phương Tụ Lộc, bộ 4 miếng','4 miếng 0,1 chỉ',[['Thanh Long','QTMVV49KD0-612007'],['Bạch Hổ','QTMVV49KD0-612008'],['Chu Tước','QTMVV49KD0-612006'],['Huyền Vũ','QTMVV49KD0-612009']],'2027-01-18','2027-01-18',''],
-['tp','Charm 24K tứ tượng','Khoảng 0,3 chỉ, 4 mẫu',[['Thanh Long','24CHV49KD0-612003'],['Bạch Hổ','24CHV49KD0-612006'],['Chu Tước','24CHV49KD0-612004'],['Huyền Vũ','24CHV49KD0-612005']],'2027-01-23','2027-01-23','',1]];

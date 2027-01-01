@@ -1,4 +1,4 @@
-const C='tracma-5ef17e9465',F=['./','style.css','app.js','ton.js','ctkm.js','calc.js','giam.js','manifest.webmanifest','lx-latin.woff2','lx-vietnamese.woff2','ns-latin.woff2','ns-vietnamese.woff2','icon-180.png','icon-192.png'];
+const C='tracma-8186bd556b',F=['./','style.css','app.js','ton.js','ctkm.js','calc.js','giam.js','manifest.webmanifest','lx-latin.woff2','lx-vietnamese.woff2','ns-latin.woff2','ns-vietnamese.woff2','icon-180.png','icon-192.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('tracma-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 // Có mạng thì lấy bản mới nhất, mất mạng thì dùng bản đã lưu. Bộ đọc mã và phông chữ lấy từ bản lưu trước

@@ -1,6 +1,6 @@
 # BTMH Tra mã
 
-Trang chỉ có một việc: tra mã sản phẩm theo báo cáo tồn kho. Gõ mã, tên hoặc quét mã vạch, QR.
+Trang chỉ có một việc: tra mã sản phẩm đang giảm giá, đối chiếu báo cáo tồn kho. Hàng không giảm không hiện. Gõ mã, tên hoặc quét mã vạch, QR.
 
 Kết quả kèm % giảm giá theo sản phẩm (`giam.js`) và mã CTKM theo nhóm khách (`ctkm.js`, `calc.js`, lấy từ repo CTKM Guide).
 

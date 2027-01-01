@@ -33,10 +33,12 @@ for r in R[h+1:]:
     if nh=='KC' and gia:ap='b'
     da=g('Đá chủ');da='' if da in(None,'Không đá chủ') else da
     o.append([b,c,ten(str(g('Tên hàng'))),l,ch,round(sl,4),str(g('Đ.Vị')).lower(),gia,tg if tg!=gia else 0,tl[0],tl[1],round((g('Tiền Công') or 0)),da,g('Giới tính') or '',g('Màu sắc') or '',g('Tên nhóm lớn').strip(),ap,int(str(g('Mã QTTG')).startswith('TRONGOI'))])
-o.sort(key=lambda x:x[3]=='k')
-W='web/' if os.path.isdir('web') else ''
+W=''
+# Chỉ giữ hàng đang giảm giá (giam.js). Hàng không giảm chỉ giữ mã vạch, để quét trúng thì báo đúng là không giảm
+pg={c:float(p) for p,v in re.findall(r'^"([\d.]+)":"([^"]+)"',open('giam.js',encoding='utf-8').read(),re.M) for c in v.split()}
+khong=[y for x in o if x[1].upper() not in pg for y in(x[0],x[1].upper()) if y==x[0] or not re.fullmatch(r'[A-Z0-9]{9,10}-\d{6}-\d{3,4}',y)];o=[x for x in o if x[1].upper() in pg];o.sort(key=lambda x:-pg[x[1].upper()])
 open(W+'ton.js','w',encoding='utf-8').write('// Tạo bằng nguon/gen_ton.py\n// [mã vạch, mã hàng, tên, loại, chất liệu, tồn, đơn vị, giá bán, giá bán TG nếu khác, trọng lượng 1 món (chỉ), trọng lượng vàng/bạc, tiền công, đá chủ, giới tính, màu, nhóm, nhóm áp CTKM, 1 nếu giá trọn gói]\n'
- f"const TONN='{ngay}';\nconst TON=[\n"+',\n'.join(json.dumps(x,ensure_ascii=False,separators=(',',':')) for x in o)+'\n];\n')
+ f"const TONN='{ngay}';\nconst TON=[\n"+',\n'.join(json.dumps(x,ensure_ascii=False,separators=(',',':')) for x in o)+'\n];\n// Có trong file tồn nhưng không giảm giá: mã vạch, và mã hàng kiểu riêng như KGB1C10022001\nconst KGIAM=new Set("'+' '.join(khong)+'".split(" "));\n')
 v=hashlib.sha256(b''.join(open(W+f,'rb').read() for f in('index.html','style.css','app.js','ton.js','ctkm.js','calc.js','giam.js'))).hexdigest()[:10]
 s=open(W+'sw.js').read();open(W+'sw.js','w').write(re.sub(r"tracma-\w+'",f"tracma-{v}'",s,count=1))
-print(ngay,len(o),'mã')
+print(ngay,len(o),'mã giảm giá còn tồn,','còn lại không giảm')
