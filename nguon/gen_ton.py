@@ -1,4 +1,4 @@
-# Đổi báo cáo tồn kho Excel thành ton.js:  TRA_MA=... python3 nguon/gen_ton.py bao_cao.xlsx   (chạy ở thư mục gốc của repo)
+# Đổi báo cáo tồn kho Excel thành ton.js:  python3 nguon/gen_ton.py bao_cao.xlsx   (chạy ở thư mục gốc của repo)
 import sys,re,json,hashlib,os,openpyxl
 R=list(openpyxl.load_workbook(sys.argv[1],data_only=True).active.iter_rows(values_only=True))
 h=next(i for i,r in enumerate(R) if 'Mã vạch' in r);C={n:i for i,n in enumerate(R[h]) if n}
@@ -29,16 +29,9 @@ for r in R[h+1:]:
     da=g('Đá chủ');da='' if da in(None,'Không đá chủ') else da
     o.append([b,c,ten(str(g('Tên hàng'))),l,ch,round(sl,4),str(g('Đ.Vị')).lower(),gia,tg if tg!=gia else 0,tl[0],tl[1],round((g('Tiền Công') or 0)),da,g('Giới tính') or '',g('Màu sắc') or '',g('Tên nhóm lớn').strip()])
 o.sort(key=lambda x:x[3]=='k')
-# Mã hoá bằng mã truy cập (biến môi trường TRA_MA). Giữ nguyên muối cũ để máy đã mở không phải nhập lại
-import base64
-from cryptography.hazmat.primitives.ciphers.aead import AESGCM
-W='';ma=re.sub('[^a-z0-9]','',os.environ['TRA_MA'].lower());assert len(ma)>=10,'Mã truy cập cần từ 10 ký tự'
-E=lambda b:base64.b64encode(b).decode();N=600000
-cu=re.search(r'"s":"([^"]+)"',open(W+'ton.js').read()) if os.path.exists(W+'ton.js') else None
-muoi=base64.b64decode(cu[1]) if cu else os.urandom(16);iv=os.urandom(12)
-# [mã vạch, mã hàng, tên, loại, chất liệu, tồn, đơn vị, giá bán, giá bán TG nếu khác, trọng lượng 1 món (chỉ), trọng lượng vàng/bạc, tiền công, đá chủ, giới tính, màu, nhóm]
-d=AESGCM(hashlib.pbkdf2_hmac('sha256',ma.encode(),muoi,N)).encrypt(iv,json.dumps(dict(TON=o,TONN=ngay),ensure_ascii=False,separators=(',',':')).encode(),None)
-open(W+'ton.js','w').write('// Tạo bằng nguon/gen_ton.py, đã mã hoá\nconst GOI='+json.dumps(dict(s=E(muoi),n=N,iv=E(iv),d=E(d)),separators=(',',':'))+';\n')
+W='web/' if os.path.isdir('web') else ''
+open(W+'ton.js','w',encoding='utf-8').write('// Tạo bằng nguon/gen_ton.py\n// [mã vạch, mã hàng, tên, loại, chất liệu, tồn, đơn vị, giá bán, giá bán TG nếu khác, trọng lượng 1 món (chỉ), trọng lượng vàng/bạc, tiền công, đá chủ, giới tính, màu, nhóm]\n'
+ f"const TONN='{ngay}';\nconst TON=[\n"+',\n'.join(json.dumps(x,ensure_ascii=False,separators=(',',':')) for x in o)+'\n];\n')
 v=hashlib.sha256(b''.join(open(W+f,'rb').read() for f in('index.html','style.css','app.js','ton.js'))).hexdigest()[:10]
 s=open(W+'sw.js').read();open(W+'sw.js','w').write(re.sub(r"tracma-\w+'",f"tracma-{v}'",s,count=1))
 print(ngay,len(o),'mã')

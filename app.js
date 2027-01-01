@@ -1,12 +1,11 @@
-// BTMH Tra mã: gõ mã, tên hoặc quét camera, đối chiếu báo cáo tồn. Dữ liệu trong ton.js đã mã hoá, mở bằng mã truy cập
+// BTMH Tra mã: gõ mã, tên hoặc quét camera, đối chiếu báo cáo tồn trong ton.js
 {
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`),fold=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[đĐ]/g,'d').toLowerCase();
 const chuan=s=>String(s).toLowerCase().replace(/[^a-z0-9]/g,''),so=n=>n.toLocaleString('vi-VN',{maximumFractionDigits:4}),vnd=n=>so(Math.round(n))+'đ';
 const LH=[['','Tất cả'],['n','Nhẫn'],['c','Nhẫn cưới'],['b','Bông tai'],['m','Mặt dây'],['d','Dây cổ, kiềng'],['v','Vòng, lắc'],['r','Charm'],['t','Tích trữ, quà tặng'],['p','Phong thủy, phụ kiện'],['k','Bao bì, khác']];
 let T={q:'',l:'',n:20,quet:0};
-let TON=[],TONN='',TX=[];
-const nap=d=>{({TON,TONN}=d);TX=TON.map(x=>({x,b:x[0],c:chuan(x[1]),f:fold([x[2],x[4],x[12],x[13],x[14],x[15]].join(' '))}));};
+const TX=TON.map(x=>({x,b:x[0],c:chuan(x[1]),f:fold([x[2],x[4],x[12],x[13],x[14],x[15]].join(' '))}));
 // Tìm đúng một món: trùng mã vạch hoặc mã hàng, kể cả khi tem chứa thêm chữ
 function dung(s){const k=chuan(s);if(!k)return;return TX.find(t=>t.b===k||t.c===k)||(k.length>12?TX.find(t=>(t.c.length>9&&k.includes(t.c))||new RegExp('(^|\\D)'+t.b+'(\\D|$)').test(s)):undefined)}
 const ton=x=>x[5]>0?`Còn ${so(x[5])} ${esc(x[6])}`:`Tồn ${so(x[5])}`;
@@ -63,13 +62,7 @@ document.addEventListener('click',e=>{const t=e.target.closest?.('button');if(!t
  else if(t.dataset.tl!==undefined){T.l=t.dataset.tl;T.n=20;ve()}
  else if(t.dataset.tma){const s=t.nextElementSibling,mo=s?.classList.contains('tk');document.querySelectorAll('.tl .tk').forEach(y=>y.remove());document.querySelectorAll('.tl>button').forEach(y=>y.setAttribute('aria-expanded',false));if(!mo){t.insertAdjacentHTML('afterend',the(TX.find(y=>y.b===t.dataset.tma)));t.setAttribute('aria-expanded',true)}}});
 $('.bar').innerHTML=LH.map(l=>`<button class="ch" data-tl="${l[0]}">${l[1]}</button>`).join('');
-// Khoá: mã truy cập -> PBKDF2 -> AES-GCM. Máy nào nhập đúng thì nhớ khoá, lần sau tự mở
-const u8=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0)),b64=u=>btoa(String.fromCharCode(...u)),KN='tracma-khoa';
-async function mo(raw){const k=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);nap(JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u8(GOI.iv)},k,u8(GOI.d)))));
- $('#kh').hidden=true;$('main').hidden=false;$('#tn').textContent=`${so(TON.length)} mã trong file tồn ngày ${TONN}.`;ve()}
-$('#kh').addEventListener('submit',async e=>{e.preventDefault();const b=$('#kb'),l=$('#kl'),m=chuan($('#ki').value);if(!m)return;b.disabled=true;b.textContent='Đang mở…';l.textContent='';
- try{const p=await crypto.subtle.importKey('raw',new TextEncoder().encode(m),'PBKDF2',false,['deriveBits']),raw=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:u8(GOI.s),iterations:GOI.n},p,256));await mo(raw);try{localStorage.setItem(KN,b64(raw))}catch{}}
- catch{l.textContent='Mã chưa đúng. Kiểm tra lại từng ký tự.'}b.disabled=false;b.textContent='Mở trang'});
-(async()=>{let k;try{k=localStorage.getItem(KN)}catch{}if(k)try{return await mo(u8(k))}catch{}$('#kh').hidden=false;$('#ki').focus()})();
+$('#tn').textContent=`${so(TON.length)} mã trong file tồn ngày ${TONN}.`;
+const go=d=>{if(d?.T){T=d.T;$('#tq').value=T.q}ve()};window.claude?.hot?.snapshot?.(()=>({T}));window.claude?.hot?.ready?window.claude.hot.ready(go):go();
 if('serviceWorker'in navigator&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
