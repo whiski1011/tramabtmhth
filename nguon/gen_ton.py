@@ -26,12 +26,17 @@ for r in R[h+1:]:
     l='k' if not gia or nh in('NL','CC','BB','KM','KC') else LOAI.get(cl) or ('p' if nh in('PT','KH') else 't')
     if nh in('PT','KH') and gia:l='p'
     if str(c).startswith(('NL',)) or 'guyên liệu' in str(g('Tên hàng')):l='k'
+    # Nhóm để áp CTKM: g vàng tích luỹ, q KGBG, c KGBG cá nhân hoá, 24 trang sức 24K, vt trang sức vàng tây, b bạc và hàng khác, u vàng khác chưa rõ có tính theo chỉ, x không áp dụng
+    vb=str(g('Mã VBTG'));mn=str(g('Mã nhóm'))
+    ap=('x' if not gia or nh in('NL','CC','BB','KM','KC') or mn.startswith(('KM','NL')) else 'c' if c in('QTMVV49KD0-608001-001','QTMVV49KD0-608008-001') else 'q' if vb=='KGBG'
+        else 'g' if vb in('KGB','KHS','BT-TKC') and ch.startswith('Vàng') else '24' if nh in('24','VD') else 'u' if ch.startswith('Vàng 24K') else 'vt' if ch.startswith('Vàng') else 'b')
+    if nh=='KC' and gia:ap='b'
     da=g('Đá chủ');da='' if da in(None,'Không đá chủ') else da
-    o.append([b,c,ten(str(g('Tên hàng'))),l,ch,round(sl,4),str(g('Đ.Vị')).lower(),gia,tg if tg!=gia else 0,tl[0],tl[1],round((g('Tiền Công') or 0)),da,g('Giới tính') or '',g('Màu sắc') or '',g('Tên nhóm lớn').strip()])
+    o.append([b,c,ten(str(g('Tên hàng'))),l,ch,round(sl,4),str(g('Đ.Vị')).lower(),gia,tg if tg!=gia else 0,tl[0],tl[1],round((g('Tiền Công') or 0)),da,g('Giới tính') or '',g('Màu sắc') or '',g('Tên nhóm lớn').strip(),ap,int(str(g('Mã QTTG')).startswith('TRONGOI'))])
 o.sort(key=lambda x:x[3]=='k')
 W='web/' if os.path.isdir('web') else ''
-open(W+'ton.js','w',encoding='utf-8').write('// Tạo bằng nguon/gen_ton.py\n// [mã vạch, mã hàng, tên, loại, chất liệu, tồn, đơn vị, giá bán, giá bán TG nếu khác, trọng lượng 1 món (chỉ), trọng lượng vàng/bạc, tiền công, đá chủ, giới tính, màu, nhóm]\n'
+open(W+'ton.js','w',encoding='utf-8').write('// Tạo bằng nguon/gen_ton.py\n// [mã vạch, mã hàng, tên, loại, chất liệu, tồn, đơn vị, giá bán, giá bán TG nếu khác, trọng lượng 1 món (chỉ), trọng lượng vàng/bạc, tiền công, đá chủ, giới tính, màu, nhóm, nhóm áp CTKM, 1 nếu giá trọn gói]\n'
  f"const TONN='{ngay}';\nconst TON=[\n"+',\n'.join(json.dumps(x,ensure_ascii=False,separators=(',',':')) for x in o)+'\n];\n')
-v=hashlib.sha256(b''.join(open(W+f,'rb').read() for f in('index.html','style.css','app.js','ton.js'))).hexdigest()[:10]
+v=hashlib.sha256(b''.join(open(W+f,'rb').read() for f in('index.html','style.css','app.js','ton.js','ctkm.js','calc.js','giam.js'))).hexdigest()[:10]
 s=open(W+'sw.js').read();open(W+'sw.js','w').write(re.sub(r"tracma-\w+'",f"tracma-{v}'",s,count=1))
 print(ngay,len(o),'mã')
