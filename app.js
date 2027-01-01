@@ -22,7 +22,7 @@ const ton=x=>x[5]>0?`Còn ${so(x[5])} ${esc(x[6])}`:`Tồn ${so(x[5])}`;
 let NOI='mb';try{const k=localStorage.getItem('ctkm-noi');if(/^(mb|mn|on)$/.test(k))NOI=k}catch{}
 const KH=[['Khách Mới','0–1 bill',0],['Khách Quen','2–4 bill',2],['Khách Thân','từ 5 bill',5]];
 const nay=()=>{const n=new Date,p=v=>String(v).padStart(2,'0');return`${n.getFullYear()}-${p(n.getMonth()+1)}-${p(n.getDate())}`},dm=d=>d.slice(8)+'/'+d.slice(5,7);
-const dk=ps=>`<details><summary>Điều kiện</summary>${ps.map(p=>`<p><b>CT${p.no}. ${p.n}.</b> ${p.ai} ${p.gi} ${p.dau} Mức: ${p.muc} ${p.gh}${p.no_.length?' Không áp dụng: '+p.no_.join('; ')+'.':''}</p>`).join('')}<p>${ps[0].cong}</p></details>`;
+const dk=ps=>`<div class="dkk"><h3>Điều kiện</h3>${ps.map(p=>`<h4>CT${p.no}. ${p.n}</h4><p>${p.ai}</p><p>${p.gi}</p><p>${p.dau}</p><p><b>Mức:</b> ${p.muc}</p><p><b>Giới hạn:</b> ${p.gh}</p>${p.no_.length?`<p><b>Không áp dụng:</b> ${p.no_.join('; ')}.</p>`:''}`).join('')}<p class="cg">${ps[0].cong}</p></div>`;
 const dong=(t,n,v,f)=>`<li><span>${t}<small>${n}</small></span><span><b class="${v?'':'ko'}">${v||'Không giảm'}</b>${f?`<small>${f}</small>`:''}</span></li>`;
 function giam(x){const p=PG.get(x[1].toUpperCase()),g=x[7]&&!x[8]?Math.round(x[7]*(1-p/100)):0;
  return`<section class="km do"><div class="kh"><h3>Giảm giá sản phẩm</h3><b>−${so(p)}%</b></div>${g?`<p class="sau"><s>${vnd(x[7])}</s> còn <b>${vnd(g)}</b></p>`:x[8]?`<p>File tồn ghi hai giá, hỏi lại giá áp dụng rồi mới trừ ${so(p)}%.</p>`:''}<p class="mut">Giảm trên tổng giá trị sản phẩm. Chưa có thông báo được dùng thêm KHACH27 hay voucher, hỏi Marketing trước khi báo khách.</p></section>`}
